@@ -59,7 +59,7 @@ a:hover { opacity: 0.6; }
 p { margin: 0; }
 
 /* scroll-margin so sticky nav doesn't cover section titles */
-section[id], #servicos { scroll-margin-top: var(--nav-h); }
+section[id] { scroll-margin-top: var(--nav-h); }
 
 /* layout helpers */
 .bleed   { max-width: var(--maxw-bleed);    margin: 0 auto; padding: 0 32px; }
@@ -273,6 +273,12 @@ section[id], #servicos { scroll-margin-top: var(--nav-h); }
 }
 .va-vetezando-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; align-items: center; }
 
+/* ── Demo reel ───────────────────────────────────────────── */
+.va-sec-reel { padding: 96px 0 104px; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--neutral-300, #cfcdc6); }
+.va-reel-frame { aspect-ratio: 16/9; background: #000; position: relative; overflow: hidden; margin-top: 48px; }
+.va-reel-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 768px) { .va-sec-reel { padding: 64px 0 72px; } .va-reel-frame { margin-top: 32px; } }
+
 /* ── Portfólio ───────────────────────────────────────────── */
 .va-sec-portfolio {
   padding: 96px 0 64px;
@@ -424,8 +430,9 @@ const e = React.createElement;
 // ─── i18n strings ─────────────────────────────────────────────
 const STRINGS = {
   pt: {
-    nav: { servicos:'Serviços', portfolio:'Portfólio', sobre:'Sobre', contato:'Contato' },
+    nav: { reel:'Demo reel', servicos:'Serviços', portfolio:'Portfólio', sobre:'Sobre', contato:'Contato' },
     hero: { eyebrow:'Direção criativa · IA', title:['Filmes com\u00a0IA', 'e direção criativa'], titleM:['Filmes', 'com IA e', 'direção', 'criativa'], live:'AO VIVO' },
+    reel: { eyebrow:'DEMO REEL', headline:'Demo reel' },
     svc: [
       {
         eyebrow:'01 · Direção criativa', h1:'Marcas', h2:'',
@@ -465,8 +472,9 @@ const STRINGS = {
     },
   },
   en: {
-    nav: { servicos:'Services', portfolio:'Portfolio', sobre:'About', contato:'Contact' },
+    nav: { reel:'Demo reel', servicos:'Services', portfolio:'Portfolio', sobre:'About', contato:'Contact' },
     hero: { eyebrow:'Creative direction · AI', title:['AI films with', 'creative direction'], titleM:['AI films', 'with', 'creative', 'direction'], live:'LIVE' },
+    reel: { eyebrow:'DEMO REEL', headline:'Demo reel' },
     svc: [
       {
         eyebrow:'01 · Creative direction', h1:'Brands', h2:'',
@@ -574,7 +582,7 @@ const PORTFOLIO = [
 function Nav({ dark, lang, switchLang }) {
   const t = STRINGS[lang].nav;
   const links = [
-    { href:'#servicos',  label:t.servicos },
+    { href:'#reel',      label:t.reel },
     { href:'#portfolio', label:t.portfolio },
     { href:'#sobre',     label:t.sobre },
     { href:'#contato',   label:t.contato },
@@ -648,7 +656,7 @@ function HeroReel({ lang }) {
           e('span', { className:'va-hr-t-mob' }, t.titleM.map((l, i) => e(React.Fragment, { key:i }, i > 0 && e('br'), l))))
       ),
       e('div', { className:'va-scroll-cta' },
-        e('a', { href:'#servicos', 'aria-label': lang==='en' ? 'Scroll down' : 'Rolar para baixo' },
+        e('a', { href:'#reel', 'aria-label': lang==='en' ? 'Scroll down' : 'Rolar para baixo' },
           e('div', { className:'va-scroll-arrows' },
             e('svg', { width:24, height:14, viewBox:'0 0 24 14', fill:'none', stroke:'currentColor', strokeWidth:3.2, strokeLinecap:'round', strokeLinejoin:'round' },
               e('polyline', { points:'2 2 12 12 22 2' })
@@ -663,7 +671,27 @@ function HeroReel({ lang }) {
   );
 }
 
-// ─── Serviços ─────────────────────────────────────────────
+// ─── Demo reel (YouTube) ──────────────────────────────────
+const REEL_YT_ID = 'nXgowAExbIc';
+function DemoReel({ lang }) {
+  const t = STRINGS[lang].reel;
+  return e('section', { id:'reel', className:'va-sec-reel' },
+    e('div', { className:'content' },
+      e('div', { className:'va-sec-eyebrow' }, t.eyebrow),
+      e('h2', { className:'va-sec-head', style:{marginTop:16} }, t.headline),
+      e('div', { className:'va-reel-frame' },
+        e('iframe', {
+          src:`https://www.youtube-nocookie.com/embed/${REEL_YT_ID}?rel=0&modestbranding=1`,
+          title:'Demo reel · VirtuAll',
+          allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',
+          allowFullScreen:true, loading:'lazy',
+        })
+      )
+    )
+  );
+}
+
+// ─── Serviços (não usado no momento; faixas Marcas / Agências) ─────────────────────────────────────────────
 function Servicos({ lang }) {
   const blocks = STRINGS[lang].svc;
   return e('div', { id:'servicos' },
@@ -828,7 +856,7 @@ function App() {
   return e(React.Fragment, null,
     e(Nav, { dark:darkNav, lang, switchLang }),
     e(HeroReel, { lang }),
-    e(Servicos, { lang }),
+    e(DemoReel, { lang }),
     e(Portfolio, { lang }),
     e(Sobre, { lang }),
     e(Contato, { lang }),
