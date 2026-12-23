@@ -113,6 +113,12 @@ body { --c: #FFB400; --t: #0A1F5C; }
 .about h3 { margin-top: 40px; }
 .about h3 + p { margin-top: 10px; }
 
+/* Perguntas */
+.faq { padding-top: 0; }
+.faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3.4vw, 48px) var(--gap); margin-top: clamp(28px, 3vw, 44px); }
+.faq h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.faq p { max-width: 56ch; }
+
 /* Briefing em etapas: a cor da seção segue o estilo escolhido */
 .brief { --c: #CC0F54; --t: #fff; background: var(--c); color: var(--t); }
 .brief-head { display: grid; grid-template-columns: 7fr 5fr; gap: 20px var(--gap); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -200,7 +206,7 @@ body { --c: #FFB400; --t: #0A1F5C; }
   .hero > .vid-toggle { top: 4px; right: 10px; }
   .hero-row { display: block; }
   .hero-row .acts { margin-top: 24px; }
-  .case-lg, .cases, .serv-list li, .agency, .about, .brief-head, .brief form { grid-template-columns: minmax(0, 1fr); }
+  .case-lg, .cases, .serv-list li, .agency, .about, .faq-list, .brief-head, .brief form { grid-template-columns: minmax(0, 1fr); }
   .play-btn, .reel .play-btn { left: 10px; bottom: 10px; padding: 7px 11px; font-size: .85rem; }
   .btn-lg { width: 100%; }
   .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
