@@ -58,12 +58,12 @@ new IntersectionObserver(([x]) => {
 
 // ── Briefing em etapas ─────────────────────────────────────
 // Uma pergunta por tela, e só as que fazem sentido para o projeto escolhido.
-// Nada é gravado: as respostas viram uma mensagem no WhatsApp do próprio cliente.
+// Nada é gravado: as respostas viram uma mensagem no WhatsApp ou no e-mail do próprio cliente.
 const form = document.getElementById('brief');
 const secao = document.getElementById('projeto');
 const telas = [...form.querySelectorAll('fieldset')];
 const abas = [...form.querySelectorAll('.prog button')];
-const bBack = document.getElementById('bBack'), bNext = document.getElementById('bNext'), bSend = document.getElementById('bSend');
+const bBack = document.getElementById('bBack'), bNext = document.getElementById('bNext'), bSend = document.getElementById('bSend'), bMail = document.getElementById('bMail');
 const dur = document.getElementById('dur'), durOut = document.getElementById('durOut'), loopOpt = document.getElementById('loopOpt');
 const DURACOES = ['Até 6 s', '10 s', '15 s', '30 s', '1 min', '2 min', '3 min +'];
 let telaAtual = telas[0], durVista = false;
@@ -143,7 +143,7 @@ function ir(tela, focar = true) {
   document.getElementById('bNota').hidden = !telaAtual.querySelector('.opts');
   bBack.hidden = n === 0;
   bNext.hidden = n === r.length - 1;
-  bSend.hidden = !bNext.hidden;
+  bSend.hidden = bMail.hidden = !bNext.hidden;
   atualizar();
   if (!focar) return;
   telaAtual.querySelector('legend').focus({ preventScroll: true });
@@ -174,20 +174,37 @@ form.addEventListener('change', ev => {
   }
   atualizar();
 });
+// No WhatsApp os rótulos vão em negrito (*assim*); no e-mail, texto puro.
+function resumo(b = '') {
+  const nome = texto('nome'), empresa = texto('empresa');
+  const linhas = [`Olá, Fabrício! ${nome ? `Aqui é ${nome}${empresa ? `, da ${empresa}` : ''}. ` : ''}Montei um projeto no site e quero uma proposta.`, ''];
+  if (!nome && empresa) linhas.push(`${b}Marca ou agência:${b} ${empresa}`);
+  respostas().forEach(([, k, v]) => linhas.push(`${b}${k}:${b} ${v}`));
+  if (texto('ref')) linhas.push(`${b}Referência:${b} ${texto('ref')}`);
+  if (texto('obs')) linhas.push(`${b}Observações:${b} ${texto('obs')}`);
+  return linhas.join('\n');
+}
 form.addEventListener('submit', ev => {
   ev.preventDefault();
   if (telaAtual.dataset.id !== 'contato') { andar(1); return; }
-  const nome = texto('nome'), empresa = texto('empresa');
-  const linhas = [`Olá, Fabrício! ${nome ? `Aqui é ${nome}${empresa ? `, da ${empresa}` : ''}. ` : ''}Montei um projeto no site e quero uma proposta.`, ''];
-  if (!nome && empresa) linhas.push(`*Marca ou agência:* ${empresa}`);
-  respostas().forEach(([, k, v]) => linhas.push(`*${k}:* ${v}`));
-  if (texto('ref')) linhas.push(`*Referência:* ${texto('ref')}`);
-  if (texto('obs')) linhas.push(`*Observações:* ${texto('obs')}`);
-  const url = 'https://wa.me/5548991111727?text=' + encodeURIComponent(linhas.join('\n'));
+  const url = 'https://wa.me/5548991111727?text=' + encodeURIComponent(resumo('*'));
   const a = document.createElement('a');
   a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir de novo';
   document.getElementById('bDone').replaceChildren('O resumo está no WhatsApp. Falta só você apertar enviar por lá. ', a);
   window.open(url, '_blank', 'noopener');
+});
+// Sem programa de e-mail configurado o link não abre nada, então o resumo também pode ser copiado.
+bMail.addEventListener('click', () => {
+  const quem = texto('empresa') || texto('nome');
+  const corpo = resumo();
+  const copiar = document.createElement('button');
+  copiar.type = 'button'; copiar.className = 'link'; copiar.textContent = 'Copiar resumo';
+  copiar.addEventListener('click', () => navigator.clipboard.writeText(corpo).then(
+    () => { copiar.textContent = 'Resumo copiado'; }, () => { copiar.textContent = 'Não deu para copiar'; }));
+  const end = document.createElement('span'); end.textContent = 'contato@virtuall-vfx.com';
+  document.getElementById('bDone').replaceChildren('O resumo está no seu e-mail. Falta só enviar. Se nada abriu, copie e mande para ', end, '. ', copiar);
+  bMail.href = 'mailto:contato@virtuall-vfx.com?subject=' + encodeURIComponent('Projeto pelo site' + (quem ? `: ${quem}` : ''))
+    + '&body=' + encodeURIComponent(corpo.replace(/\n/g, '\r\n'));
 });
 form.hidden = false;
 ir(telas[0], false);

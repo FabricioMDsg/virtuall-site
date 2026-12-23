@@ -123,6 +123,9 @@ body { --c: #FFB400; --t: #0A1F5C; }
 .brief { --c: #CC0F54; --t: #fff; background: var(--c); color: var(--t); }
 .brief-head { display: grid; grid-template-columns: 7fr 5fr; gap: 20px var(--gap); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
 .brief-head h2 { font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
+.brief-mail { grid-column: -2 / -1; }
+.brief-mail a, .brief-done span { white-space: nowrap; }
+.brief-mail a { color: inherit; font-weight: 650; text-underline-offset: 4px; }
 .brief form { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px var(--gap); align-items: start; }
 .brief [hidden] { display: none !important; }
 .prog { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -192,7 +195,8 @@ body { --c: #FFB400; --t: #0A1F5C; }
 .brief-nota { margin-top: 14px; font-size: .92rem; }
 .brief-nav { display: flex; align-items: center; justify-content: flex-end; gap: 28px; margin-top: 32px; }
 .brief-nav .btn { border: 0; cursor: pointer; font-family: inherit; }
-.brief-nav .link { background: none; border: 0; color: inherit; font: 650 1.05rem Archivo, sans-serif; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.brief-nav .link, .brief-done .link { background: none; border: 0; color: inherit; font: 650 1.05rem Archivo, sans-serif; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.brief-nav a.link { display: inline-flex; align-items: center; }
 .brief-done { margin-top: 18px; font-weight: 600; text-align: right; }
 .ficha { background: #fff; color: var(--ink); padding: 26px 24px 28px; position: sticky; top: calc(var(--nav-h) + 20px); }
 .ficha dl { margin: 18px 0 0; display: grid; gap: 14px; }
@@ -230,6 +234,8 @@ body { --c: #FFB400; --t: #0A1F5C; }
   .tile-ic { min-height: 132px; }
   .tile-ic svg { height: 56px; }
   .chip span { min-height: 48px; padding: 0 15px; }
+  .brief-nav { flex-wrap: wrap; gap: 12px 28px; }
+  #bSend { order: -1; flex-basis: 100%; }
   .brief-nav .btn { width: auto; flex: 1; padding: 0 16px; font-size: 1.1rem; }
   .brief-done { text-align: left; }
   .ficha { position: static; }
