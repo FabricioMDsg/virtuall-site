@@ -1,874 +1,385 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>VirtuAll — Filmes com IA e direção criativa</title>
-<link rel="icon" href="favicon.ico" sizes="48x48" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png" />
-<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png" />
-<meta name="description" content="Direção criativa e produção de filmes, motion design, 3D e VFX com IA para marcas, agências e produtoras. Fabrício Dresch, 20 anos de campanhas. Lajeado/RS." />
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-:root {
-  --paper:        #F6F5F1;
-  --paper-pure:   #FFFFFF;
-  --ink:          #0A0A0A;
-  --ink-pure:     #000000;
-  --neutral-50:   #F1F0EC;
-  --neutral-100:  #E6E5E0;
-  --neutral-200:  #CFCEC8;
-  --neutral-300:  #B0AFA9;
-  --neutral-400:  #8B8A85;
-  --neutral-500:  #6B6A66;
-  --neutral-600:  #4E4D4A;
-  --neutral-700:  #353431;
-  --neutral-800:  #1F1F1D;
-  --neutral-900:  #121211;
-  --signal-rec:   #E5322A;
-
-  --fg-1:           var(--ink);
-  --fg-2:           var(--neutral-700);
-  --fg-3:           var(--neutral-500);
-  --fg-inverse-1:   var(--paper);
-  --fg-inverse-3:   var(--neutral-400);
-
-  --line-1:         var(--neutral-200);
-  --line-2:         var(--neutral-300);
-  --line-strong:    var(--ink);
-  --line-inverse-1: var(--neutral-700);
-
-  --font-sans:  'Inter Tight', 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono:  'JetBrains Mono', 'IBM Plex Mono', Menlo, monospace;
-
-  --ease-cut: cubic-bezier(0.2, 0, 0.1, 1);
-  --dur-1: 80ms; --dur-2: 160ms; --dur-3: 240ms;
-
-  --radius-1: 2px; --radius-pill: 999px;
-  --shadow-inset-strong: inset 0 0 0 1.5px var(--line-strong);
-
-  --maxw-bleed: 1680px; --maxw-content: 1120px;
-  --nav-h: 58px;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion design e direção criativa para marcas | VirtuAll</title>
+<meta name="description" content="Direção criativa e motion design por Fabrício Dresch: filmes publicitários, conteúdo para painéis de LED, 3D de produto e video mapping. 20 anos de campanhas para marcas, agências e produtoras.">
+<link rel="canonical" href="https://virtuall-vfx.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="VirtuAll">
+<meta property="og:title" content="Motion design e direção criativa para marcas">
+<meta property="og:description" content="Filmes publicitários, conteúdo para painéis de LED, 3D de produto e video mapping. Por Fabrício Dresch.">
+<meta property="og:url" content="https://virtuall-vfx.com/">
+<meta property="og:image" content="https://virtuall-vfx.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFB400">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://virtuall-vfx.com/#virtuall",
+      "name": "VirtuAll",
+      "url": "https://virtuall-vfx.com/",
+      "image": "https://virtuall-vfx.com/assets/og.jpg",
+      "logo": "https://virtuall-vfx.com/assets/icon/icon-512.png",
+      "description": "Direção criativa e motion design para marcas, agências e produtoras: filmes publicitários, conteúdo para painéis de LED, 3D de produto, video mapping e pós-produção.",
+      "telephone": "+55 48 99111-1727",
+      "address": { "@type": "PostalAddress", "addressLocality": "Lajeado", "addressRegion": "RS", "addressCountry": "BR" },
+      "areaServed": { "@type": "Country", "name": "Brasil" },
+      "founder": { "@id": "https://virtuall-vfx.com/#fabricio" },
+      "knowsAbout": ["Direção criativa", "Motion design", "Filmes publicitários", "Conteúdo para painéis de LED", "3D de produto", "Video mapping", "Composição e VFX", "Color grading"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://virtuall-vfx.com/#fabricio",
+      "name": "Fabrício Dresch",
+      "jobTitle": "Diretor criativo e motion designer",
+      "image": "https://virtuall-vfx.com/assets/about/fabricio.webp",
+      "worksFor": { "@id": "https://virtuall-vfx.com/#virtuall" },
+      "sameAs": ["https://www.youtube.com/@FabricioDresch1"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://virtuall-vfx.com/#site",
+      "url": "https://virtuall-vfx.com/",
+      "name": "VirtuAll",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://virtuall-vfx.com/#virtuall" }
+    }
+  ]
 }
-
-html { scroll-behavior: smooth; }
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body { background: var(--paper); color: var(--fg-1); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-button, input, textarea { font-family: inherit; }
-a { color: inherit; text-decoration: none; transition: opacity var(--dur-1) var(--ease-cut); }
-a:hover { opacity: 0.6; }
-p { margin: 0; }
-
-/* scroll-margin so sticky nav doesn't cover section titles */
-section[id] { scroll-margin-top: var(--nav-h); }
-
-/* layout helpers */
-.bleed   { max-width: var(--maxw-bleed);    margin: 0 auto; padding: 0 32px; }
-.content { max-width: var(--maxw-content);  margin: 0 auto; padding: 0 32px; }
-
-/* ── Nav ─────────────────────────────────────────────────── */
-.va-nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(246,245,241,0.82);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line-1);
-  transition: background var(--dur-2) var(--ease-cut), border-color var(--dur-2);
-  height: var(--nav-h);
-}
-.va-nav.dark {
-  background: rgba(10,10,10,0.72);
-  border-bottom-color: var(--line-inverse-1);
-  color: var(--paper);
-}
-.va-nav-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 100%; padding: 0 32px;
-}
-.va-nav-mark {
-  font-family: var(--font-sans); font-weight: 900; font-size: 20px;
-  letter-spacing: -0.04em; cursor: pointer;
-}
-.va-nav-links { display: flex; gap: 28px; }
-.va-nav-link {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
-  text-transform: uppercase; cursor: pointer; padding: 6px 0; position: relative;
-}
-.va-nav-link.active::after {
-  content:''; position:absolute; left:0; right:0; bottom:-2px;
-  height:1px; background:currentColor;
-}
-.va-nav-lang { display:inline-flex; align-items:center; gap:4px; }
-.va-lang-btn { background:none; border:none; cursor:pointer; font-family:var(--font-mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:inherit; opacity:0.35; padding:0; transition:opacity var(--dur-2); }
-.va-lang-btn.active { opacity:1; }
-.va-lang-btn:hover { opacity:0.7; }
-.va-lang-sep { font-family:var(--font-mono); font-size:11px; opacity:0.2; }
-
-/* ── Hero: vídeo de fundo em tela cheia ─────────────────── */
-.va-hero {
-  position: relative;
-  height: 100vh; height: 100svh;
-  min-height: 560px;
-  margin-top: calc(-1 * var(--nav-h));
-  background: var(--ink);
-  color: var(--paper);
-  overflow: hidden;
-}
-.va-hero-video {
-  position: absolute; inset: 0; z-index: 0;
-  width: 100%; height: 100%; object-fit: cover;
-}
-.va-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.2));
-}
-.va-hero::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background-image: radial-gradient(rgba(0,0,0,.9) 1.6px, transparent 2.3px);
-  background-size: 6px 6px;
-}
-.va-hero-bar {
-  position: absolute; top: var(--nav-h); left: 0; right: 0; z-index: 2;
-  height: 44px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 32px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--neutral-300);
-}
-.va-rec { display: inline-flex; align-items: center; gap: 6px; }
-.va-rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal-rec); animation: blink 1s infinite linear; }
-@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0.2} }
-
-.va-hr-content {
-  position: absolute; inset: 0; z-index: 2;
-  padding: var(--nav-h) 48px 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; pointer-events: none;
-}
-.va-hr-content > * { pointer-events: auto; }
-.va-hr-t-mob { display: none; }
-.va-hr-eyebrow {
-  font-family: var(--font-mono); font-size: 11px;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--neutral-300);
-  margin-bottom: 24px;
-}
-.va-hr-title {
-  position: relative; z-index: 2;
-  font-family: var(--font-sans); font-weight: 900;
-  font-size: clamp(2.25rem, 8.5vw, 9.5rem);
-  line-height: .9; letter-spacing: -.03em; color: var(--paper); margin: 0;
-}
-.va-scroll-cta { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); }
-.va-scroll-cta a {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: 56px; height: 56px; border-radius: 50%;
-  border: 2.5px solid rgba(246,245,241,0.55);
-  color: var(--neutral-200); text-decoration: none;
-  transition: border-color 0.25s, color 0.25s, background 0.25s;
-}
-.va-scroll-cta a:hover {
-  border-color: rgba(246,245,241,0.7);
-  color: var(--paper);
-  background: rgba(246,245,241,0.07);
-}
-.va-scroll-arrows { display: flex; flex-direction: column; align-items: center; animation: va-bounce 1.6s ease-in-out infinite; }
-@keyframes va-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-
-/* ── Section common ──────────────────────────────────────── */
-.va-sec-eyebrow {
-  font-family: var(--font-mono); font-size: 11px;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3);
-}
-.va-sec-head {
-  font-family: var(--font-sans); font-weight: 900;
-  font-size: clamp(36px, 5vw, 72px);
-  line-height: 0.95; letter-spacing: -0.03em;
-  margin: 0;
-}
-.va-body {
-  font-family: var(--font-sans); font-size: 16px;
-  font-weight: 400; line-height: 1.55; color: var(--fg-2);
-}
-
-/* ── Serviços — 3 blocos de impacto ─────────────────────── */
-.va-svc-blk {
-  padding: 96px 0;
-  border-bottom: 1px solid var(--line-1);
-}
-.va-svc-blk.inv {
-  background: var(--ink);
-  color: var(--paper);
-  border-bottom-color: var(--line-inverse-1);
-}
-.va-svc-blk-inner {
-  max-width: var(--maxw-content);
-  margin: 0 auto; padding: 0 32px;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: center;
-}
-.va-svc-blk.inv .va-svc-blk-inner { direction: rtl; }
-.va-svc-blk.inv .va-svc-blk-text,
-.va-svc-blk.inv .va-svc-blk-img,
-.va-svc-blk.inv .va-svc-list { direction: ltr; }
-.va-svc-blk-eyebrow {
-  font-family: var(--font-mono); font-size: 11px;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--fg-3); margin-bottom: 20px;
-}
-.va-svc-blk.inv .va-svc-blk-eyebrow { color: var(--neutral-500); }
-.va-svc-blk-headline {
-  font-family: var(--font-sans); font-weight: 900;
-  font-size: clamp(48px, 6.5vw, 76px);
-  line-height: 0.93; letter-spacing: -0.04em;
-  color: var(--fg-1); margin: 0 0 32px;
-}
-.va-svc-blk.inv .va-svc-blk-headline { color: var(--paper); }
-.va-svc-blk-desc {
-  font-family: var(--font-sans); font-size: 16px;
-  line-height: 1.6; color: var(--fg-2); max-width: 420px;
-}
-.va-svc-blk.inv .va-svc-blk-desc { color: var(--neutral-400); }
-.va-svc-blk-img {
-  aspect-ratio: 3/2; background: var(--neutral-100);
-  border: 1px solid var(--line-1);
-  display: flex; align-items: center; justify-content: center;
-}
-.va-svc-blk.inv .va-svc-blk-img {
-  background: var(--neutral-800);
-  border-color: var(--line-inverse-1);
-}
-.va-svc-blk-img-label {
-  font-family: var(--font-mono); font-size: 10px;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--neutral-400);
-}
-.va-svc-blk.inv .va-svc-blk-img-label { color: var(--neutral-600); }
-.va-svc-list {
-  display: flex; flex-direction: column;
-  align-self: stretch;
-  border-top: 1px solid var(--line-1);
-}
-.va-svc-list-item {
-  flex: 1; display: flex; flex-direction: column; justify-content: center;
-  gap: 5px; border-bottom: 1px solid var(--line-1);
-  padding: 0 0 0 4px;
-}
-.va-svc-list-name {
-  font-family: var(--font-sans); font-weight: 700;
-  font-size: 18px; letter-spacing: -0.02em; color: var(--fg-1);
-}
-.va-svc-list-apps {
-  font-family: var(--font-mono); font-size: 10px;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3);
-}
-
-.va-svc-blk.inv .va-svc-list,
-.va-svc-blk.inv .va-svc-list-item { border-color: var(--line-inverse-1); }
-.va-svc-blk.inv .va-svc-list-name { color: var(--paper); }
-.va-svc-blk.inv .va-svc-list-apps { color: var(--neutral-500); }
-
-/* ── Vetezando ───────────────────────────────────────────── */
-.va-sec-vetezando {
-  padding: 96px 0;
-  background: var(--ink); color: var(--paper);
-  border-bottom: 1px solid var(--line-inverse-1);
-}
-.va-vetezando-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; align-items: center; }
-
-/* ── Demo reel ───────────────────────────────────────────── */
-.va-sec-reel { padding: 96px 0 104px; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--neutral-300, #cfcdc6); }
-.va-reel-frame { aspect-ratio: 16/9; background: #000; position: relative; overflow: hidden; margin-top: 48px; }
-.va-reel-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (max-width: 768px) { .va-sec-reel { padding: 64px 0 72px; } .va-reel-frame { margin-top: 32px; } }
-
-/* ── Portfólio ───────────────────────────────────────────── */
-.va-sec-portfolio {
-  padding: 96px 0 64px;
-  background: var(--ink);
-  color: var(--paper);
-  border-bottom: 1px solid var(--neutral-700);
-  --fg-1: var(--paper);
-  --fg-2: var(--neutral-300);
-  --fg-3: var(--neutral-400);
-  --line-1: var(--neutral-700);
-}
-.va-port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
-.va-port-card { display: block; cursor: default; }
-.va-port-still { aspect-ratio: 16/9; background: var(--neutral-800); position: relative; overflow: hidden; }
-.va-port-still img { width:100%; height:100%; object-fit:cover; transition: transform var(--dur-3) var(--ease-cut); }
-.va-port-card:hover .va-port-still img { transform: scale(1.02); }
-.va-port-corner {
-  position: absolute; top:12px; left:12px; right:12px;
-  display: flex; justify-content: space-between;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: rgba(255,255,255,0.8);
-}
-.va-port-meta {
-  padding: 12px 0; border-bottom: 1px solid var(--line-1);
-  display: flex; justify-content: space-between; align-items: baseline;
-}
-.va-port-client {
-  font-family: var(--font-sans); font-weight: 800; font-size: 24px;
-  letter-spacing: -0.03em;
-}
-.va-port-year {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--fg-3);
-}
-
-/* ── Sobre ───────────────────────────────────────────────── */
-.va-sec-about { padding: 96px 0; border-bottom: 1px solid var(--line-1); }
-.va-about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; margin-top: 56px; align-items: end; }
-.va-about-photo {
-  aspect-ratio: 9/16; max-width: 380px; width: 100%;
-  background: var(--neutral-900); border: 1px solid var(--line-1);
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
-}
-.va-about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-.va-about-lines { margin-top: 32px; max-width: 520px; }
-.va-about-lines .va-body { font-size: 19px; margin: 0 0 14px; color: var(--fg-1); }
-
-/* ── Contato ─────────────────────────────────────────────── */
-.va-sec-contact { padding: 96px 0; }
-.va-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; margin-top: 56px; align-items: end; }
-.va-contact-cta { display: flex; flex-direction: column; align-items: flex-start; }
-.va-contact-info-block { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--ink); }
-
-.va-field { display:flex; flex-direction:column; gap:6px; margin-bottom:18px; }
-.va-field label { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--fg-3); }
-.va-input {
-  font-family:var(--font-sans); font-size:15px; padding:13px 16px;
-  background:var(--paper); border:1px solid var(--line-2); border-radius:var(--radius-1);
-  color:var(--fg-1); outline:none; transition:border-color var(--dur-2);
-  width: 100%;
-}
-.va-input:focus { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }
-.va-btn-primary {
-  font-family:var(--font-sans); font-weight:700; font-size:14px; letter-spacing:-0.01em;
-  padding:14px 32px; cursor:pointer; border:0;
-  background:var(--ink); color:var(--paper); border-radius:var(--radius-pill);
-  display:inline-flex; align-items:center; gap:8px;
-  transition: background var(--dur-2), color var(--dur-2), box-shadow var(--dur-2);
-}
-.va-btn-wa { margin-top: 32px; text-decoration: none; }
-.va-btn-primary:hover { background:var(--paper); color:var(--ink); box-shadow:var(--shadow-inset-strong); opacity:1; }
-.va-btn-ghost {
-  font-family:var(--font-sans); font-weight:700; font-size:14px;
-  padding:0; cursor:pointer; border:0; background:transparent; color:var(--ink);
-  display:inline-flex; align-items:center; gap:6px;
-  transition:opacity var(--dur-1);
-}
-.va-btn-ghost:hover { opacity:0.6; }
-
-.va-sent {
-  display:flex; flex-direction:column; justify-content:center;
-  padding:48px; box-shadow:var(--shadow-inset-strong);
-  min-height: 360px;
-}
-.va-sent-head {
-  font-family:var(--font-sans); font-weight:900; font-size:52px;
-  line-height:0.9; letter-spacing:-0.04em; margin:16px 0 28px;
-}
-
-/* ── Footer ──────────────────────────────────────────────── */
-.va-footer {
-  background:var(--ink); color:var(--paper);
-  padding:96px 32px 80px; text-align:center;
-}
-.va-footer-mark {
-  font-family:var(--font-sans); font-weight:900;
-  font-size:clamp(36px, 5vw, 72px);
-  line-height:0.95; letter-spacing:-0.03em; color:var(--paper);
-  display:block; margin-bottom:48px;
-}
-.va-footer-col {
-  display:flex; flex-direction:column; align-items:center; gap:12px;
-}
-.va-footer-col a {
-  display:inline-flex; align-items:center; gap:8px;
-  font-size:15px; color:var(--neutral-300);
-}
-.va-footer-col a:hover { opacity:0.6; }
-
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .va-nav-links { display: none; }
-  .va-hero-bar { padding: 0 20px; }
-  .va-hero-bar .va-hero-tc { display: none; }
-  .va-hr-content { padding: var(--nav-h) 16px 0; }
-  .va-hr-title { font-size: min(19vw, 120px); }
-  .va-hr-t-desk { display: none; }
-  .va-hr-t-mob { display: inline; }
-  .va-scroll-cta { display: none; }
-  .va-svc-blk-inner { grid-template-columns: 1fr; gap: 40px; }
-  .va-svc-blk.inv .va-svc-blk-inner { direction: ltr; }
-  .va-svc-blk-text { order: 1; }
-  .va-svc-blk-img  { order: 2; }
-  .va-svc-list { order: 2; }
-  .va-svc-list-item { padding: 14px 0 14px 4px; }
-  .va-about-photo { max-width: 260px; }
-  .va-vetezando-grid,
-  .va-about-grid,
-  .va-contact-grid { grid-template-columns: 1fr; gap: 48px; }
-  .va-port-grid { grid-template-columns: 1fr; }
-  .bleed, .content { padding: 0 20px; }
-  .va-footer { padding: 64px 20px 48px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .va-rec-dot, .va-scroll-arrows { animation: none; }
-}
-</style>
+</script>
 </head>
 <body>
-<div id="app"></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<header class="nav">
+  <a class="nav-logo" href="#topo" aria-label="VirtuAll, início">VirtuAll</a>
+  <nav aria-label="Principal">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+  <a class="btn btn-nav" data-wa href="https://wa.me/5548991111727">Falar no WhatsApp</a>
+</header>
 
-<script>
-const { useState, useEffect, useRef } = React;
-const e = React.createElement;
+<main id="conteudo">
 
-// ─── i18n strings ─────────────────────────────────────────────
-const STRINGS = {
-  pt: {
-    nav: { reel:'Demo reel', servicos:'Serviços', portfolio:'Portfólio', sobre:'Sobre', contato:'Contato' },
-    hero: { eyebrow:'Direção criativa · IA', title:['Filmes com\u00a0IA', 'e direção criativa'], titleM:['Filmes', 'com IA e', 'direção', 'criativa'], live:'AO VIVO' },
-    reel: { eyebrow:'DEMO REEL', headline:'Demo reel' },
-    svc: [
-      {
-        eyebrow:'01 · Direção criativa', h1:'Marcas', h2:'',
-        desc:'Campanha, institucional e conteúdo com IA, da ideia ao filme pronto. Direção criativa de ponta a ponta, com a agilidade de um time enxuto.',
-        list:[
-          { name:'Campanha & filmes',  apps:'Conceito · Roteiro · Direção' },
-          { name:'Institucional',      apps:'Filme de marca · Produto' },
-          { name:'Conteúdo com IA',    apps:'Imagem · Vídeo · Escala' },
-          { name:'3D & VFX',           apps:'Cinema 4D · Unreal Engine' },
-        ],
-      },
-      {
-        eyebrow:'02 · Pós e motion', h1:'Agências', h2:'e produtoras',
-        desc:'Seu braço de pós e motion, sem o custo de um time fixo. Motion design, VFX, tracking, roto e color — do conceito à entrega, em qualquer formato.',
-        list:[
-          { name:'Motion Design',     apps:'After Effects · Cinema 4D' },
-          { name:'VFX & Compositing', apps:'After Effects' },
-          { name:'Color Grading',     apps:'DaVinci Resolve' },
-          { name:'Real-time 3D',      apps:'Unreal Engine' },
-        ],
-      },
-    ],
-    about: {
-      eyebrow:'SOBRE', headline:'Fabrício Dresch',
-      lines:[
-        'Há 20 anos faço campanhas, filmes, 3D e VFX para marcas e agências.',
-        'Hoje dirijo projetos do conceito à entrega, usando IA para produzir mais rápido sem perder o acabamento.',
-        'Base em Lajeado/RS, atendendo o Brasil inteiro.',
-      ],
-      photoAlt:'Foto de Fabrício Dresch',
-    },
-    port: { eyebrow:'PORTFÓLIO · CASES', headline:'Portfólio', lClient:'Cliente: ', lService:'Serviço: ', lSoftware:'Softwares: ' },
-    contact: {
-      eyebrow:'CONTATO · BRIEFING', h1:'Mande', h2:'seu briefing',
-      bodyPre:'Chame no WhatsApp ou escreva para ',
-      waBtn:'Chamar no WhatsApp', waMsg:'Olá, Fabrício! Vim pelo site e quero falar sobre um projeto.',
-    },
-  },
-  en: {
-    nav: { reel:'Demo reel', servicos:'Services', portfolio:'Portfolio', sobre:'About', contato:'Contact' },
-    hero: { eyebrow:'Creative direction · AI', title:['AI films with', 'creative direction'], titleM:['AI films', 'with', 'creative', 'direction'], live:'LIVE' },
-    reel: { eyebrow:'DEMO REEL', headline:'Demo reel' },
-    svc: [
-      {
-        eyebrow:'01 · Creative direction', h1:'Brands', h2:'',
-        desc:'Campaigns, brand films and AI-powered content, from idea to finished film. End-to-end creative direction with the speed of a lean team.',
-        list:[
-          { name:'Campaigns & films',  apps:'Concept · Script · Direction' },
-          { name:'Brand films',        apps:'Corporate · Product' },
-          { name:'AI content',         apps:'Image · Video · Scale' },
-          { name:'3D & VFX',           apps:'Cinema 4D · Unreal Engine' },
-        ],
-      },
-      {
-        eyebrow:'02 · Post & motion', h1:'Agencies', h2:'& studios',
-        desc:'Your post and motion arm, without the cost of a full-time team. Motion design, VFX, tracking, roto and color — from concept to delivery, in any format.',
-        list:[
-          { name:'Motion Design',     apps:'After Effects · Cinema 4D' },
-          { name:'VFX & Compositing', apps:'After Effects' },
-          { name:'Color Grading',     apps:'DaVinci Resolve' },
-          { name:'Real-time 3D',      apps:'Unreal Engine' },
-        ],
-      },
-    ],
-    about: {
-      eyebrow:'ABOUT', headline:'Fabrício Dresch',
-      lines:[
-        '20 years making campaigns, films, 3D and VFX for brands and agencies.',
-        'Today I direct projects from concept to delivery, using AI to produce faster without losing the finish.',
-        'Based in Lajeado, Brazil, working worldwide.',
-      ],
-      photoAlt:'Photo of Fabrício Dresch',
-    },
-    port: { eyebrow:'PORTFOLIO · CASES', headline:'Portfolio', lClient:'Client: ', lService:'Service: ', lSoftware:'Software: ' },
-    contact: {
-      eyebrow:'CONTACT · BRIEF', h1:'Send', h2:'your brief',
-      bodyPre:'Message us on WhatsApp or write to ',
-      waBtn:'Message on WhatsApp', waMsg:'Hi Fabrício! I found you through the website and would like to talk about a project.',
-    },
-  },
-};
+<section class="hero" id="topo">
+  <div class="hero-bg" aria-hidden="true">
+    <video id="heroVideo" src="assets/hero/hero.mp4" muted loop playsinline preload="metadata" tabindex="-1"></video>
+  </div>
+  <h1>Motion design e direção criativa para marcas</h1>
+  <div class="hero-row">
+    <p>Filmes publicitários, conteúdo para painéis de LED, 3D de produto e video mapping. Da direção criativa à finalização, há 20 anos.</p>
+    <div class="acts">
+      <a class="btn" href="#projeto">Montar meu projeto</a>
+      <a class="link" href="#trabalhos">Ver trabalhos</a>
+    </div>
+  </div>
+  <div class="reel" id="reel">
+    <button type="button" class="play" data-src="https://www.youtube-nocookie.com/embed/nXgowAExbIc?autoplay=1&amp;rel=0" data-title="Demo reel 2026 de Fabrício Dresch">
+      <img src="assets/cases/reel.webp" width="1280" height="720" fetchpriority="high" alt="Reel 2026: abertura animada para painel de LED com partículas em rosa e azul">
+      <span class="play-btn">Assistir ao reel 2026, 55 s</span>
+    </button>
+  </div>
+  <div class="clients">
+    <h2>Marcas com quem já trabalhei, direto ou com agências e produtoras</h2>
+    <ul>
+      <li>Bradesco Seguros</li>
+      <li>Natura</li>
+      <li>NBA</li>
+      <li>Girando Sol</li>
+      <li>Ulta Beauty</li>
+      <li>Tonino Lamborghini</li>
+      <li>Museu Bradesco</li>
+      <li>Aurora Coop</li>
+      <li>Docile</li>
+    </ul>
+  </div>
+  <button type="button" id="heroToggle" class="vid-toggle">Pausar fundo</button>
+</section>
 
-// ─── Portfolio data ──────────────────────────────────────────
-// active:false  → fica no código mas não aparece no site.
-// credit/creditEn → substitui a linha "Cliente:" (ex.: cases feitos via produtora).
-const PORTFOLIO = [
-  { id:1, code:'VA—24—042', client:'Darde Propaganda', year:2026, vimeoId:'1190567738',
-    service:'Motion design e direção de arte.',
-    serviceEn:'Motion design and art direction.',
-    software:'After Effects.' },
-  { id:2, code:'VA—24—038', client:'Feedback Studios', year:2026, vimeoId:'1190567956',
-    service:'Archviz Cinematic VFX, tracking de câmera, integração do prédio 3D na cena real.',
-    serviceEn:'Archviz Cinematic VFX, camera tracking, 3D building integration on real footage.',
-    software:'After Effects, Cinema 4D, Unreal Engine e DaVinci Resolve.' },
-  { id:3, code:'VA—24—031', client:'Feedback Studios', year:2025, vimeoId:'1190567625',
-    service:'Archviz Cinematic VFX, tracking de câmera, integração do prédio 3D na cena real.',
-    serviceEn:'Archviz Cinematic VFX, camera tracking, 3D building integration on real footage.',
-    software:'After Effects, Cinema 4D, Unreal Engine e DaVinci Resolve.' },
-  { id:8, code:'VA—18—001', client:'Docile', year:2018, vimeoId:'1199592542',
-    service:'Criação, Direção de cena, Edição, Motion design e direção de arte.',
-    serviceEn:'Concept, Direction, Editing, Motion design and art direction.',
-    software:'After Effects, DaVinci Resolve.' },
-  { id:4, code:'VA—23—088', client:'Feedback Studios', year:2025, vimeoId:'1190567939',
-    service:'Archviz Cinematic VFX, tracking de câmera, integração do prédio 3D na cena real, composições dos atores com chroma key e motion design dos letterings.',
-    serviceEn:'Archviz Cinematic VFX, camera tracking, 3D building integration, chroma key actor compositing and lettering motion design.',
-    software:'After Effects, Cinema 4D, Unreal Engine e DaVinci Resolve.' },
-  { id:9, code:'VA—17—001', client:'Benoit', year:2017, vimeoId:'1199592544',
-    service:'Criação, Direção de cena, Edição e direção de arte.',
-    serviceEn:'Concept, Direction, Editing and art direction.',
-    software:'DaVinci Resolve.' },
-  { id:5, code:'VA—24—043', client:'Feedback Studios', year:2024, vimeoId:'1199549485',
-    service:'Archviz Cinematic VFX, tracking de câmera, integração do prédio 3D na cena real, composições dos atores com chroma key e motion design dos letterings.',
-    serviceEn:'Archviz Cinematic VFX, camera tracking, 3D building integration, chroma key actor compositing and lettering motion design.',
-    software:'After Effects, Cinema 4D, Unreal Engine e DaVinci Resolve.' },
-  { id:6, code:'VA—24—044', client:'Feedback Studios', year:2024, vimeoId:'1199550512',
-    service:'Archviz Cinematic VFX, tracking de câmera, integração do prédio 3D na cena real, composições dos atores com chroma key e motion design dos letterings.',
-    serviceEn:'Archviz Cinematic VFX, camera tracking, 3D building integration, chroma key actor compositing and lettering motion design.',
-    software:'After Effects, Cinema 4D, Unreal Engine e DaVinci Resolve.' },
-  { id:7, code:'VA—24—045', client:'Feedback Studios', year:2024, vimeoId:'1199551139',
-    service:'Archviz Cinematic VFX, tracking de câmera, integração do prédio 3D na cena real e motion design dos letterings.',
-    serviceEn:'Archviz Cinematic VFX, camera tracking, 3D building integration and lettering motion design.',
-    software:'After Effects, Cinema 4D, Unreal Engine e DaVinci Resolve.' },
-  { id:10, code:'VA—17—002', client:'Mepase', year:2017, vimeoId:'1199592543',
-    service:'Criação, Direção de cena, Edição, Motion design e direção de arte.',
-    serviceEn:'Concept, Direction, Editing, Motion design and art direction.',
-    software:'After Effects.' },
+<section class="work" id="trabalhos" aria-labelledby="work-t">
+  <h2 id="work-t">Trabalhos</h2>
 
-  // ── Novos cases: estrutura pronta, conteúdo pendente ──────────
-  // TODO: preencher vimeoId, serviço e softwares e trocar para active:true.
-  { id:11, code:'VA—26—LED', client:'LED', year:2026, vimeoId:'', active:false,
-    service:'', serviceEn:'', software:'' },
-  // NÃO ATIVAR antes da liberação do Felipe (Foco e Luz).
-  { id:12, code:'VA—26—BRA', client:'Bradesco', year:2026, vimeoId:'', active:false,
-    credit:'Cliente: Bradesco · Produção: Foco e Luz',
-    creditEn:'Client: Bradesco · Production: Foco e Luz',
-    service:'', serviceEn:'', software:'' },
-  // NÃO ATIVAR antes da liberação do Felipe (Foco e Luz).
-  { id:13, code:'VA—26—TUP', client:'Tupperware', year:2026, vimeoId:'', active:false,
-    credit:'Cliente: Tupperware · Produção: Foco e Luz',
-    creditEn:'Client: Tupperware · Production: Foco e Luz',
-    service:'', serviceEn:'', software:'' },
-  { id:14, code:'VA—26—IA', client:'Case IA', year:2026, vimeoId:'', active:false,
-    service:'', serviceEn:'', software:'' },
-];
+  <article class="case case-lg" style="--c:#FFB400;--t:#0A1F5C">
+    <button type="button" class="play" data-src="https://player.vimeo.com/video/1190567738?autoplay=1&amp;dnt=1" data-title="Girando Sol, promoção de 35 anos">
+      <img src="assets/cases/girando-sol.webp" width="1280" height="720" loading="lazy" alt="Selo animado da promoção de 35 anos da Girando Sol">
+      <span class="play-btn">Assistir, 30 s</span>
+    </button>
+    <div class="case-txt">
+      <h3>Girando Sol, promoção de 35 anos</h3>
+      <p>Motion design e direção de arte do filme da promoção.</p>
+      <p class="credit">Agência: Darde Propaganda. 2026.</p>
+    </div>
+  </article>
 
-// ─── Nav ─────────────────────────────────────────────────────
-function Nav({ dark, lang, switchLang }) {
-  const t = STRINGS[lang].nav;
-  const links = [
-    { href:'#reel',      label:t.reel },
-    { href:'#portfolio', label:t.portfolio },
-    { href:'#sobre',     label:t.sobre },
-    { href:'#contato',   label:t.contato },
-  ];
-  return e('nav', { className:'va-nav' + (dark ? ' dark' : '') },
-    e('div', { className:'va-nav-inner' },
-      e('a', { className:'va-nav-mark', href:'#hero' }, 'VirtuAll'),
-      e('div', { className:'va-nav-links' },
-        links.map(l =>
-          e('a', { key:l.href, className:'va-nav-link', href:l.href }, l.label)
-        )
-      ),
-      e('div', { className:'va-nav-lang' },
-        e('button', { className:'va-lang-btn' + (lang==='pt' ? ' active' : ''), onClick:() => switchLang('pt') }, 'PT'),
-        e('span', { className:'va-lang-sep' }, '|'),
-        e('button', { className:'va-lang-btn' + (lang==='en' ? ' active' : ''), onClick:() => switchLang('en') }, 'EN')
-      )
-    )
-  );
-}
+  <div class="cases">
+    <article class="case" style="--c:#1D36C9;--t:#fff">
+      <button type="button" class="play" data-src="https://player.vimeo.com/video/1190567956?autoplay=1&amp;dnt=1" data-title="Tonino Lamborghini, Chapecó">
+        <img src="assets/cases/tonino-lamborghini.webp" width="1280" height="720" loading="lazy" alt="Torre em 3D integrada a um céu de fim de tarde">
+        <span class="play-btn">Assistir, 3 min</span>
+      </button>
+      <div class="case-txt">
+        <h3>Tonino Lamborghini, Chapecó</h3>
+        <p>VFX: rastreamento de câmera e integração do prédio 3D na cena real.</p>
+        <p class="credit">Feito na Feedback Studios. 2026.</p>
+      </div>
+    </article>
+    <article class="case" style="--c:#CC0F54;--t:#fff">
+      <button type="button" class="play" data-src="https://player.vimeo.com/video/1190567939?autoplay=1&amp;dnt=1" data-title="Maduh">
+        <img src="assets/cases/maduh.webp" width="1280" height="720" loading="lazy" alt="Mulher sorri diante do prédio, ao lado da marca Maduh">
+        <span class="play-btn">Assistir, 30 s</span>
+      </button>
+      <div class="case-txt">
+        <h3>Maduh</h3>
+        <p>VFX, composição dos atores em chroma key e motion design dos letterings.</p>
+        <p class="credit">Feito na Feedback Studios. 2025.</p>
+      </div>
+    </article>
+    <article class="case" style="--c:#5B1FA8;--t:#fff">
+      <button type="button" class="play" data-src="https://player.vimeo.com/video/1199549485?autoplay=1&amp;dnt=1" data-title="We">
+        <img src="assets/cases/we.webp" width="1280" height="720" loading="lazy" alt="Prédio em 3D no meio da cidade real ao pôr do sol">
+        <span class="play-btn">Assistir, 30 s</span>
+      </button>
+      <div class="case-txt">
+        <h3>We</h3>
+        <p>VFX, composição dos atores em chroma key e motion design dos letterings.</p>
+        <p class="credit">Feito na Feedback Studios. 2024.</p>
+      </div>
+    </article>
+    <article class="case" style="--c:#FF6A13;--t:#1A0D05">
+      <button type="button" class="play" data-src="https://player.vimeo.com/video/1199592544?autoplay=1&amp;dnt=1" data-title="Benoit">
+        <img src="assets/cases/benoit.webp" width="1280" height="720" loading="lazy" alt="Mulher olha uma vitrine, cena do filme da Benoit">
+        <span class="play-btn">Assistir, 30 s</span>
+      </button>
+      <div class="case-txt">
+        <h3>Benoit</h3>
+        <p>Criação, direção de cena, edição e direção de arte.</p>
+        <p class="credit">2017.</p>
+      </div>
+    </article>
+    <article class="case" style="--c:#0B7A4B;--t:#fff">
+      <button type="button" class="play" data-src="https://player.vimeo.com/video/1199592543?autoplay=1&amp;dnt=1" data-title="Mepase">
+        <img src="assets/cases/mepase.webp" width="1280" height="720" loading="lazy" alt="Colagem animada de fotografias com a marca Mepase">
+        <span class="play-btn">Assistir, 15 s</span>
+      </button>
+      <div class="case-txt">
+        <h3>Mepase</h3>
+        <p>Criação, direção de cena, edição, motion design e direção de arte.</p>
+        <p class="credit">2017.</p>
+      </div>
+    </article>
+    <article class="case" style="--c:#0A1F5C;--t:#fff">
+      <button type="button" class="play" data-src="https://player.vimeo.com/video/1199592542?autoplay=1&amp;dnt=1" data-title="Docile">
+        <img src="assets/cases/docile.webp" width="1280" height="720" loading="lazy" alt="Close no olhar de um senhor, cena do filme da Docile">
+        <span class="play-btn">Assistir, 2 min</span>
+      </button>
+      <div class="case-txt">
+        <h3>Docile</h3>
+        <p>Criação, direção de cena, edição, motion design e direção de arte.</p>
+        <p class="credit">2018.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-// ─── HeroReel: vídeo de fundo em tela cheia ───────────────
-// Arquivo próprio, mp4 até ~5 MB (H.264, sem áudio). Trocar aqui.
-const HERO_VIDEO  = 'assets/hero/hero.mp4';
-const HERO_POSTER = 'assets/hero/hero-poster.jpg';
+<section class="serv" id="servicos" aria-labelledby="serv-t">
+  <h2 id="serv-t">Da ideia à entrega</h2>
+  <ul class="serv-list">
+    <li>
+      <img src="assets/servicos/campanha.webp" width="1200" height="600" loading="lazy" alt="Três embalagens de amaciante animadas lado a lado">
+      <div><h3>Filmes publicitários</h3><p>Campanhas, promoções, institucionais e vinhetas para TV e redes sociais.</p></div>
+    </li>
+    <li>
+      <img src="assets/cases/benoit.webp" width="1280" height="720" loading="lazy" alt="Cena dirigida para o filme da Benoit">
+      <div><h3>Direção criativa</h3><p>Conceito, roteiro, direção de arte e direção de cena, para o filme nascer com uma ideia clara.</p></div>
+    </li>
+    <li>
+      <img src="assets/servicos/telao.webp" width="1400" height="530" loading="lazy" alt="Baleia em 3D nadando em uma tela ultralarga">
+      <div><h3>Conteúdo para painéis de LED</h3><p>Aberturas, cenografia digital e conteúdo de palco, criados na resolução exata de cada painel.</p></div>
+    </li>
+    <li>
+      <img src="assets/servicos/produto.webp" width="1200" height="674" loading="lazy" alt="Cinco frascos de detergente em 3D">
+      <div><h3>3D de produto</h3><p>Embalagem e produto em 3D, prontos para girar, abrir e aparecer em qualquer cenário.</p></div>
+    </li>
+    <li>
+      <img src="assets/servicos/mapping.webp" width="1200" height="674" loading="lazy" alt="Fachada de igreja coberta por animação de luzes">
+      <div><h3>Video mapping</h3><p>Animação criada sobre a arquitetura da fachada onde vai ser projetada.</p></div>
+    </li>
+  </ul>
+  <div class="agency">
+    <h3>Para agências e produtoras</h3>
+    <p>Entro como seu braço de motion e pós, sem o custo de um time fixo: animação, composição, tracking, recorte e color grading, em After Effects, Cinema 4D e DaVinci Resolve.</p>
+  </div>
+</section>
 
-function HeroReel({ lang }) {
-  const [tc, setTc] = useState('00:01:24:18');
+<section class="about" id="sobre" aria-labelledby="about-t">
+  <img src="assets/about/fabricio.webp" width="900" height="1612" loading="lazy" alt="Fabrício Dresch">
+  <div>
+    <h2 id="about-t">Você fala direto com quem cria</h2>
+    <p>Sou Fabrício Dresch. Há 20 anos trabalho com direção criativa, filmes publicitários, motion design, 3D e VFX para marcas e agências. Trabalho em Lajeado, no Rio Grande do Sul, e atendo o Brasil inteiro.</p>
+    <h3>E a inteligência artificial?</h3>
+    <p>A ideia, a direção e o acabamento são meus. IA é uma ferramenta que uso quando ajuda o filme, e você fica sabendo onde ela entrou.</p>
+  </div>
+</section>
 
-  useEffect(() => {
-    let frame = 18 + 24*24 + 60*24;
-    const id = setInterval(() => {
-      frame = (frame + 1) % (60 * 60 * 24);
-      const h = String(Math.floor(frame / (60*60*24))).padStart(2,'0');
-      const m = String(Math.floor((frame % (60*60*24)) / (60*24))).padStart(2,'0');
-      const s = String(Math.floor((frame % (60*24)) / 24)).padStart(2,'0');
-      const f = String(frame % 24).padStart(2,'0');
-      setTc(`${h}:${m}:${s}:${f}`);
-    }, 1000/24);
-    return () => clearInterval(id);
-  }, []);
+<section class="brief" id="projeto" aria-labelledby="brief-t">
+  <div class="brief-head">
+    <h2 id="brief-t">Monte seu projeto</h2>
+    <p>Toque no que combina com a sua ideia. No final, o resumo chega pronto no meu WhatsApp e eu preparo a proposta.</p>
+  </div>
+  <noscript><a class="btn btn-lg" href="https://wa.me/5548991111727">Falar no WhatsApp</a></noscript>
+  <form id="brief" hidden>
+    <ol class="prog" aria-label="Etapas">
+      <li><button type="button">Projeto</button></li>
+      <li><button type="button">Estilo</button></li>
+      <li><button type="button">Formato</button></li>
+      <li><button type="button">Prazo e verba</button></li>
+      <li><button type="button">Contato</button></li>
+    </ol>
+    <div class="brief-body">
+      <fieldset data-id="peca" data-cap="0">
+        <legend tabindex="-1">O que você quer criar?</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="peca" value="Filme publicitário"><img src="assets/servicos/campanha.webp" alt="" width="800" height="450" loading="lazy"><span>Filme publicitário</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Painel de LED"><img src="assets/servicos/telao.webp" alt="" width="800" height="450" loading="lazy"><span>Painel de LED</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="3D de produto"><img src="assets/servicos/produto.webp" alt="" width="800" height="450" loading="lazy"><span>3D de produto</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Logo ou vinheta"><img src="assets/cases/girando-sol.webp" alt="" width="800" height="450" loading="lazy"><span>Logo ou vinheta</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Video mapping"><img src="assets/servicos/mapping.webp" alt="" width="800" height="450" loading="lazy"><span>Video mapping</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Pós e VFX"><img src="assets/cases/tonino-lamborghini.webp" alt="" width="800" height="450" loading="lazy"><span>Pós e VFX</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="estilo" data-cap="1" hidden>
+        <legend tabindex="-1">Qual estilo combina com a marca?</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="estilo" value="Colorido e vibrante" data-c="#FFB400" data-t="#0A1F5C"><img src="assets/estilos/colorido.webp" alt="" width="800" height="450" loading="lazy"><span>Colorido e vibrante</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="3D com volume e brilho" data-c="#0A3FE0" data-t="#FFFFFF"><img src="assets/estilos/volume.webp" alt="" width="800" height="450" loading="lazy"><span>3D com volume e brilho</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Luz e tecnologia" data-c="#5B1FA8" data-t="#FFFFFF"><img src="assets/estilos/luz.webp" alt="" width="800" height="450" loading="lazy"><span>Luz e tecnologia</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Cinematográfico" data-c="#14142B" data-t="#FFFFFF"><img src="assets/cases/we.webp" alt="" width="800" height="450" loading="lazy"><span>Cinematográfico</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Humano, com pessoas" data-c="#006653" data-t="#FFFFFF"><img src="assets/cases/docile.webp" alt="" width="800" height="450" loading="lazy"><span>Humano, com pessoas</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Quero sua sugestão" data-c="#CC0F54" data-t="#FFFFFF"><span class="opt-blank" aria-hidden="true">?</span><span>Quero sua sugestão</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="tela" data-cap="2" hidden>
+        <legend tabindex="-1">Onde vai passar?</legend>
+        <div class="tiles c3">
+          <label class="tile"><input type="checkbox" name="tela" value="TV"><span>TV</span></label>
+          <label class="tile"><input type="checkbox" name="tela" value="Redes sociais"><span>Redes sociais</span></label>
+          <label class="tile"><input type="checkbox" name="tela" value="Evento"><span>Evento</span></label>
+          <label class="tile"><input type="checkbox" name="tela" value="Site"><span>Site</span></label>
+          <label class="tile"><input type="checkbox" name="tela" value="Cinema"><span>Cinema</span></label>
+          <label class="tile"><input type="checkbox" name="tela" value="Mídia externa"><span>Mídia externa</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="painel" data-cap="2" hidden>
+        <legend tabindex="-1">Qual é o formato do painel?</legend>
+        <div class="tiles c3">
+          <label class="tile tile-ic"><input type="radio" name="painel" value="Ultralargo"><svg viewBox="0 0 120 60" preserveAspectRatio="xMinYMid" aria-hidden="true"><rect x="0" y="20" width="118" height="20" rx="2"/></svg><span>Ultralargo</span></label>
+          <label class="tile tile-ic"><input type="radio" name="painel" value="Horizontal"><svg viewBox="0 0 120 60" preserveAspectRatio="xMinYMid" aria-hidden="true"><rect x="0" y="7" width="80" height="46" rx="2"/></svg><span>Horizontal</span></label>
+          <label class="tile tile-ic"><input type="radio" name="painel" value="Vertical"><svg viewBox="0 0 120 60" preserveAspectRatio="xMinYMid" aria-hidden="true"><rect x="0" y="2" width="30" height="56" rx="2"/></svg><span>Vertical</span></label>
+          <label class="tile tile-ic"><input type="radio" name="painel" value="Curvo"><svg viewBox="0 0 120 60" preserveAspectRatio="xMinYMid" aria-hidden="true"><path d="M0 10Q52 24 104 10V50Q52 36 0 50Z"/></svg><span>Curvo</span></label>
+          <label class="tile tile-ic"><input type="radio" name="painel" value="Vários painéis"><svg viewBox="0 0 120 60" preserveAspectRatio="xMinYMid" aria-hidden="true"><rect x="0" y="8" width="26" height="44" rx="2"/><rect x="32" y="8" width="44" height="44" rx="2"/><rect x="82" y="8" width="26" height="44" rx="2"/></svg><span>Vários painéis</span></label>
+          <label class="tile tile-ic"><input type="radio" name="painel" value="Ainda não sei"><svg viewBox="0 0 120 60" preserveAspectRatio="xMinYMid" aria-hidden="true"><text x="-2" y="50">?</text></svg><span>Ainda não sei</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="mapping" data-cap="2" hidden>
+        <legend tabindex="-1">Onde será a projeção?</legend>
+        <div class="tiles c2">
+          <label class="tile"><input type="radio" name="mapping" value="Fachada"><span>Fachada</span></label>
+          <label class="tile"><input type="radio" name="mapping" value="Palco ou cenário"><span>Palco ou cenário</span></label>
+          <label class="tile"><input type="radio" name="mapping" value="Ambiente interno"><span>Ambiente interno</span></label>
+          <label class="tile"><input type="radio" name="mapping" value="Objeto ou produto"><span>Objeto ou produto</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="duracao" data-cap="2" hidden>
+        <legend tabindex="-1">Qual é a duração?</legend>
+        <div class="dur">
+          <output id="durOut" for="dur">30 s</output>
+          <input type="range" id="dur" min="0" max="6" step="1" value="3" aria-label="Duração" aria-valuetext="30 s">
+          <div class="dur-alt">
+            <label class="chip" id="loopOpt"><input type="checkbox" name="durAlt" value="Loop contínuo"><span>Loop contínuo</span></label>
+            <label class="chip"><input type="checkbox" name="durAlt" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-id="prazo" data-cap="3" hidden>
+        <legend tabindex="-1">Para quando você precisa?</legend>
+        <div class="tiles c2">
+          <label class="tile"><input type="radio" name="prazo" value="Até 2 semanas"><span>Até 2 semanas</span></label>
+          <label class="tile"><input type="radio" name="prazo" value="Em 1 mês"><span>Em 1 mês</span></label>
+          <label class="tile"><input type="radio" name="prazo" value="De 2 a 3 meses"><span>De 2 a 3 meses</span></label>
+          <label class="tile"><input type="radio" name="prazo" value="Sem data fechada"><span>Sem data fechada</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="material" data-cap="3" hidden>
+        <legend tabindex="-1">O que você já tem?</legend>
+        <div class="tiles c3">
+          <label class="tile"><input type="checkbox" name="material" value="Só a ideia"><span>Só a ideia</span></label>
+          <label class="tile"><input type="checkbox" name="material" value="Roteiro"><span>Roteiro</span></label>
+          <label class="tile"><input type="checkbox" name="material" value="Manual da marca"><span>Manual da marca</span></label>
+          <label class="tile"><input type="checkbox" name="material" value="Fotos ou vídeos"><span>Fotos ou vídeos</span></label>
+          <label class="tile"><input type="checkbox" name="material" value="Modelo 3D"><span>Modelo 3D</span></label>
+          <label class="tile"><input type="checkbox" name="material" value="Locução ou trilha"><span>Locução ou trilha</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="verba" data-cap="3" hidden>
+        <legend tabindex="-1">Quanto pretende investir?</legend>
+        <div class="tiles c2">
+          <label class="tile"><input type="radio" name="verba" value="Até R$ 3 mil"><span>Até R$ 3 mil</span></label>
+          <label class="tile"><input type="radio" name="verba" value="R$ 3 a 8 mil"><span>R$ 3 a 8 mil</span></label>
+          <label class="tile"><input type="radio" name="verba" value="R$ 8 a 20 mil"><span>R$ 8 a 20 mil</span></label>
+          <label class="tile"><input type="radio" name="verba" value="Acima de R$ 20 mil"><span>Acima de R$ 20 mil</span></label>
+          <label class="tile"><input type="radio" name="verba" value="Prefiro uma sugestão"><span>Prefiro uma sugestão</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-id="contato" data-cap="4" hidden>
+        <legend tabindex="-1">Com quem eu falo?</legend>
+        <div class="fields">
+          <label>Seu nome<input type="text" name="nome" autocomplete="name"></label>
+          <label>Marca ou agência<input type="text" name="empresa" autocomplete="organization"></label>
+          <label class="wide">Link de uma referência, se tiver<input type="text" name="ref" inputmode="url"></label>
+          <label class="wide">Algo mais que eu precise saber?<textarea name="obs" rows="3"></textarea></label>
+        </div>
+      </fieldset>
+      <div class="brief-nav">
+        <button type="button" class="link" id="bBack">Voltar</button>
+        <button type="button" class="btn btn-lg" id="bNext">Continuar</button>
+        <button type="submit" class="btn btn-lg" id="bSend" hidden>Enviar pelo WhatsApp</button>
+      </div>
+      <p class="brief-done" id="bDone" role="status"></p>
+    </div>
+    <aside class="ficha" aria-label="Resumo do projeto">
+      <h3>Seu projeto</h3>
+      <p id="fichaVazia">Suas escolhas aparecem aqui.</p>
+      <dl id="ficha"></dl>
+    </aside>
+  </form>
+</section>
 
-  // iOS/Chrome só fazem autoplay se o elemento estiver de fato mudo
-  const videoRef = useRef(null);
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = true; v.defaultMuted = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); return; }
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  }, []);
+</main>
 
-  const t = STRINGS[lang].hero;
-  return e('section', { id:'hero', className:'va-hero' },
-    e('video', {
-      ref: videoRef, className:'va-hero-video',
-      src: HERO_VIDEO, poster: HERO_POSTER,
-      autoPlay:true, muted:true, loop:true, playsInline:true, preload:'auto',
-      'aria-hidden':'true', tabIndex:-1,
-    }),
-    e('div', { className:'va-hero-bar' },
-      e('span', null, 'VirtuAll · VFX'),
-      e('span', { className:'va-rec' }, e('span', { className:'va-rec-dot' }), ' ' + t.live),
-      e('span', { className:'va-hero-tc' }, `${tc} / 00:03:42:00`)
-    ),
-    e('div', { className:'va-hr-content' },
-      e('div', { className:'va-hr-left' },
-        e('h1', { className:'va-hr-title' },
-          // desktop/tablet: 2 linhas · celular: 4 linhas (troca via CSS)
-          e('span', { className:'va-hr-t-desk' }, t.title.map((l, i) => e(React.Fragment, { key:i }, i > 0 && e('br'), l))),
-          e('span', { className:'va-hr-t-mob' }, t.titleM.map((l, i) => e(React.Fragment, { key:i }, i > 0 && e('br'), l))))
-      ),
-      e('div', { className:'va-scroll-cta' },
-        e('a', { href:'#reel', 'aria-label': lang==='en' ? 'Scroll down' : 'Rolar para baixo' },
-          e('div', { className:'va-scroll-arrows' },
-            e('svg', { width:24, height:14, viewBox:'0 0 24 14', fill:'none', stroke:'currentColor', strokeWidth:3.2, strokeLinecap:'round', strokeLinejoin:'round' },
-              e('polyline', { points:'2 2 12 12 22 2' })
-            ),
-            e('svg', { width:24, height:14, viewBox:'0 0 24 14', fill:'none', stroke:'currentColor', strokeWidth:3.2, strokeLinecap:'round', strokeLinejoin:'round', style:{opacity:0.35} },
-              e('polyline', { points:'2 2 12 12 22 2' })
-            )
-          )
-        )
-      )
-    )
-  );
-}
+<footer class="foot">
+  <span>VirtuAll, Lajeado/RS</span>
+  <a href="https://wa.me/5548991111727">(48) 99111-1727</a>
+  <a href="https://www.youtube.com/@FabricioDresch1">YouTube</a>
+</footer>
 
-// ─── Demo reel (YouTube) ──────────────────────────────────
-const REEL_YT_ID = 'nXgowAExbIc';
-function DemoReel({ lang }) {
-  const t = STRINGS[lang].reel;
-  return e('section', { id:'reel', className:'va-sec-reel' },
-    e('div', { className:'content' },
-      e('div', { className:'va-sec-eyebrow' }, t.eyebrow),
-      e('h2', { className:'va-sec-head', style:{marginTop:16} }, t.headline),
-      e('div', { className:'va-reel-frame' },
-        e('iframe', {
-          src:`https://www.youtube-nocookie.com/embed/${REEL_YT_ID}?rel=0&modestbranding=1`,
-          title:'Demo reel · VirtuAll',
-          allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',
-          allowFullScreen:true, loading:'lazy',
-        })
-      )
-    )
-  );
-}
-
-// ─── Serviços (não usado no momento; faixas Marcas / Agências) ─────────────────────────────────────────────
-function Servicos({ lang }) {
-  const blocks = STRINGS[lang].svc;
-  return e('div', { id:'servicos' },
-    blocks.map((t, i) =>
-      e('section', { key:i, className:'va-svc-blk' + (i % 2 ? ' inv' : '') },
-        e('div', { className:'va-svc-blk-inner', style:{alignItems:'stretch'} },
-          e('div', { className:'va-svc-blk-text' },
-            e('div', { className:'va-svc-blk-eyebrow' }, t.eyebrow),
-            e('h2', { className:'va-svc-blk-headline' }, t.h1, t.h2 && e('br'), t.h2),
-            e('p', { className:'va-svc-blk-desc' }, t.desc)
-          ),
-          e('div', { className:'va-svc-list' },
-            t.list.map((s, j) =>
-              e('div', { key:j, className:'va-svc-list-item' },
-                e('span', { className:'va-svc-list-name' }, s.name),
-                e('span', { className:'va-svc-list-apps' }, s.apps)
-              )
-            )
-          )
-        )
-      )
-    )
-  );
-}
-
-// ─── Portfólio ────────────────────────────────────────────────
-function Portfolio({ lang }) {
-  const t = STRINGS[lang].port;
-  return e('section', { id:'portfolio', className:'va-sec-portfolio' },
-    e('div', { className:'content' },
-      e('div', { className:'va-sec-eyebrow' }, t.eyebrow),
-      e('h2', { className:'va-sec-head', style:{marginTop:16} }, t.headline),
-      e('div', { className:'va-port-grid' },
-        PORTFOLIO.filter(w => w.active !== false).map(w =>
-          e('div', { key:w.id, className:'va-port-card' },
-            e('div', { className:'va-port-still' },
-              e('iframe', {
-                src:`https://player.vimeo.com/video/${w.vimeoId}?badge=0&autopause=0&player_id=0&dnt=1`,
-                frameBorder:'0',
-                allow:'autoplay; fullscreen; picture-in-picture',
-                allowFullScreen:true,
-                style:{position:'absolute',top:0,left:0,width:'100%',height:'100%'},
-                title:w.client
-              }),
-              e('div', { className:'va-port-corner' },
-                e('span', null, w.code)
-              )
-            ),
-            e('div', { className:'va-port-meta' },
-              w.credit
-                ? e('span', { className:'va-port-client', style:{fontSize:18} }, lang==='en' ? (w.creditEn || w.credit) : w.credit)
-                : e('span', { className:'va-port-client' }, e('span', { style:{fontWeight:400, fontSize:14, letterSpacing:0} }, t.lClient), w.client)
-            ),
-            e('div', { style:{padding:'10px 0', display:'flex', flexDirection:'column', gap:4} },
-              e('span', { style:{fontFamily:'var(--font-sans)', fontSize:13, color:'var(--fg-2)', lineHeight:1.5} },
-                e('span', { style:{fontWeight:600} }, t.lService), lang==='en' ? w.serviceEn : w.service
-              ),
-              e('span', { style:{fontFamily:'var(--font-sans)', fontSize:13, color:'var(--fg-3)', lineHeight:1.5} },
-                e('span', { style:{fontWeight:600} }, t.lSoftware), w.software
-              )
-            )
-          )
-        )
-      )
-    )
-  );
-}
-
-// ─── Sobre ───────────────────────────────────────────────────
-// Foto: assets/about/fabricio.jpg (retrato 9:16).
-const ABOUT_PHOTO = 'assets/about/fabricio.jpg';
-
-function Sobre({ lang }) {
-  const t = STRINGS[lang].about;
-  return e('section', { id:'sobre', className:'va-sec-about' },
-    e('div', { className:'content' },
-      e('div', { className:'va-sec-eyebrow' }, t.eyebrow),
-      e('div', { className:'va-about-grid' },
-        e('div', { className:'va-about-photo' },
-          ABOUT_PHOTO
-            ? e('img', { src:ABOUT_PHOTO, alt:t.photoAlt, loading:'lazy' })
-            : e('span', { className:'va-svc-blk-img-label' }, 'FOTO · 9:16')
-        ),
-        e('div', null,
-          e('h2', { className:'va-sec-head' }, t.headline),
-          e('div', { className:'va-about-lines' },
-            t.lines.map((l, i) => e('p', { key:i, className:'va-body' }, l))
-          )
-        )
-      )
-    )
-  );
-}
-
-// ─── Contato ─────────────────────────────────────────────────
-function Contato({ lang }) {
-  const t = STRINGS[lang].contact;
-  const EMAIL = 'fabricio.motion.designer@gmail.com';
-  return e('section', { id:'contato', className:'va-sec-contact' },
-    e('div', { className:'content' },
-      e('div', { className:'va-sec-eyebrow' }, t.eyebrow),
-      e('div', { className:'va-contact-grid' },
-        e('h2', { className:'va-sec-head', style:{marginTop:16} }, t.h1, e('br'), t.h2),
-        e('div', { className:'va-contact-cta' },
-          e('p', { className:'va-body', style:{margin:0, maxWidth:420} },
-            t.bodyPre,
-            e('a', { href:'mailto:' + EMAIL, style:{borderBottom:'1px solid currentColor', color:'inherit'} }, EMAIL), '.'
-          ),
-          e('a', {
-            className:'va-btn-primary va-btn-wa',
-            href:'https://wa.me/5548991111727?text=' + encodeURIComponent(t.waMsg),
-            target:'_blank', rel:'noopener',
-          }, e(WaIcon), t.waBtn)
-        )
-      )
-    )
-  );
-}
-
-// ─── Footer ──────────────────────────────────────────────────
-const WaIcon = () => e('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'currentColor', style:{flexShrink:0} },
-  e('path', { d:'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' })
-);
-
-function Footer() {
-  return e('footer', { className:'va-footer' },
-    e('div', { className:'bleed' },
-      e('span', { className:'va-footer-mark' }, 'VirtuAll'),
-      e('div', { className:'va-footer-col' },
-        e('a', { href:'mailto:fabricio.motion.designer@gmail.com' }, 'fabricio.motion.designer@gmail.com'),
-        e('a', { href:'https://wa.me/5548991111727', target:'_blank' },
-          e(WaIcon),
-          '(48) 9 9111-1727'
-        )
-      )
-    )
-  );
-}
-
-// ─── App ─────────────────────────────────────────────────────
-function App() {
-  const [darkNav, setDarkNav] = useState(true);
-  const [lang, setLang] = useState(() => {
-    const saved = localStorage.getItem('va-lang');
-    if (saved) return saved;
-    return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
-  });
-  const switchLang = (l) => { setLang(l); localStorage.setItem('va-lang', l); };
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    const hero = document.getElementById('hero');
-    if (!hero) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setDarkNav(entry.isIntersecting),
-      { threshold: 0.1 }
-    );
-    obs.observe(hero);
-    return () => obs.disconnect();
-  }, []);
-
-  return e(React.Fragment, null,
-    e(Nav, { dark:darkNav, lang, switchLang }),
-    e(HeroReel, { lang }),
-    e(DemoReel, { lang }),
-    e(Portfolio, { lang }),
-    e(Sobre, { lang }),
-    e(Contato, { lang }),
-    e(Footer)
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('app')).render(e(App));
-</script>
+<script src="home.js" defer></script>
 </body>
 </html>

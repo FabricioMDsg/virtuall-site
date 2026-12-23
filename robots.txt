@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /site.html
+
+Sitemap: https://virtuall-vfx.com/sitemap.xml
