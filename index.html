@@ -483,22 +483,22 @@
       <fieldset data-id="peca" data-cap="0">
         <legend tabindex="-1">O que você quer criar?</legend>
         <div class="opts">
-          <label class="opt"><input type="checkbox" name="peca" value="Filme publicitário"><img src="assets/servicos/campanha.webp" alt="" width="800" height="450" loading="lazy"><span>Filme publicitário</span></label>
-          <label class="opt"><input type="checkbox" name="peca" value="Painel de LED"><img src="assets/servicos/telao.webp" alt="" width="800" height="450" loading="lazy"><span>Painel de LED</span></label>
-          <label class="opt"><input type="checkbox" name="peca" value="3D de produto"><img src="assets/servicos/produto.webp" alt="" width="800" height="450" loading="lazy"><span>3D de produto</span></label>
-          <label class="opt"><input type="checkbox" name="peca" value="Logo ou vinheta"><img src="assets/cases/girando-sol.webp" alt="" width="800" height="450" loading="lazy"><span>Logo ou vinheta</span></label>
-          <label class="opt"><input type="checkbox" name="peca" value="Video mapping"><img src="assets/servicos/mapping.webp" alt="" width="800" height="450" loading="lazy"><span>Video mapping</span></label>
-          <label class="opt"><input type="checkbox" name="peca" value="Pós e VFX"><img src="assets/cases/tonino-lamborghini.webp" alt="" width="800" height="450" loading="lazy"><span>Pós e VFX</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Filme publicitário"><img src="assets/briefing/filme.webp" alt="" width="800" height="500" loading="lazy"><span>Filme publicitário</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Painel de LED"><img src="assets/briefing/led.webp" alt="" width="800" height="500" loading="lazy"><span>Painel de LED</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="3D de produto"><img src="assets/briefing/produto.webp" alt="" width="800" height="500" loading="lazy"><span>3D de produto</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Logo ou vinheta"><img src="assets/briefing/vinheta.webp" alt="" width="800" height="500" loading="lazy"><span>Logo ou vinheta</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Video mapping"><img src="assets/briefing/mapping.webp" alt="" width="800" height="500" loading="lazy"><span>Video mapping</span></label>
+          <label class="opt"><input type="checkbox" name="peca" value="Pós e VFX"><img src="assets/briefing/vfx.webp" alt="" width="800" height="500" loading="lazy"><span>Pós e VFX</span></label>
         </div>
       </fieldset>
       <fieldset data-id="estilo" data-cap="1" hidden>
         <legend tabindex="-1">Qual estilo combina com a marca?</legend>
         <div class="opts">
-          <label class="opt"><input type="checkbox" name="estilo" value="Colorido e vibrante" data-c="#FFB400" data-t="#0A1F5C"><img src="assets/estilos/colorido.webp" alt="" width="800" height="450" loading="lazy"><span>Colorido e vibrante</span></label>
-          <label class="opt"><input type="checkbox" name="estilo" value="3D com volume e brilho" data-c="#0A3FE0" data-t="#FFFFFF"><img src="assets/estilos/volume.webp" alt="" width="800" height="450" loading="lazy"><span>3D com volume e brilho</span></label>
-          <label class="opt"><input type="checkbox" name="estilo" value="Luz e tecnologia" data-c="#5B1FA8" data-t="#FFFFFF"><img src="assets/estilos/luz.webp" alt="" width="800" height="450" loading="lazy"><span>Luz e tecnologia</span></label>
-          <label class="opt"><input type="checkbox" name="estilo" value="Cinematográfico" data-c="#14142B" data-t="#FFFFFF"><img src="assets/cases/we.webp" alt="" width="800" height="450" loading="lazy"><span>Cinematográfico</span></label>
-          <label class="opt"><input type="checkbox" name="estilo" value="Humano, com pessoas" data-c="#006653" data-t="#FFFFFF"><img src="assets/cases/docile.webp" alt="" width="800" height="450" loading="lazy"><span>Humano, com pessoas</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Colorido e vibrante" data-c="#FFB400" data-t="#0A1F5C"><img src="assets/briefing/colorido.webp" alt="" width="800" height="500" loading="lazy"><span>Colorido e vibrante</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="3D com volume e brilho" data-c="#0A3FE0" data-t="#FFFFFF"><img src="assets/briefing/volume.webp" alt="" width="800" height="500" loading="lazy"><span>3D com volume e brilho</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Luz e tecnologia" data-c="#5B1FA8" data-t="#FFFFFF"><img src="assets/briefing/luz.webp" alt="" width="800" height="500" loading="lazy"><span>Luz e tecnologia</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Cinematográfico" data-c="#14142B" data-t="#FFFFFF"><img src="assets/briefing/cinema.webp" alt="" width="800" height="500" loading="lazy"><span>Cinematográfico</span></label>
+          <label class="opt"><input type="checkbox" name="estilo" value="Humano, com pessoas" data-c="#006653" data-t="#FFFFFF"><img src="assets/briefing/humano.webp" alt="" width="800" height="500" loading="lazy"><span>Humano, com pessoas</span></label>
           <label class="opt"><input type="checkbox" name="estilo" value="Quero sua sugestão" data-c="#CC0F54" data-t="#FFFFFF"><span class="opt-blank" aria-hidden="true">?</span><span>Quero sua sugestão</span></label>
         </div>
       </fieldset>
@@ -544,6 +544,15 @@
           </div>
         </div>
       </fieldset>
+      <fieldset data-id="prioridade" data-cap="3" hidden>
+        <legend tabindex="-1">Escolha as duas prioridades</legend>
+        <div class="tiles c3 prio">
+          <label class="tile"><input type="checkbox" name="prioridade" value="Prazo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24"/><path d="M30 15v16l11 7"/></svg><span>Prazo</span><small>Preciso logo. Exemplo: a campanha entra no ar na próxima semana.</small></label>
+          <label class="tile"><input type="checkbox" name="prioridade" value="Qualidade"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5l7.6 16.2 17.4 2.3-12.8 12.2 3.3 17.6L30 44.7 14.5 53.3l3.3-17.6L5 23.500l17.400-2.300z"/></svg><span>Qualidade</span><small>Quero acabamento de alto nível. Exemplo: 3D detalhado, efeitos e finalização caprichada.</small></label>
+          <label class="tile"><input type="checkbox" name="prioridade" value="Preço"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 8h23l25 25-21 21L6 29z"/><circle cx="18" cy="20" r="3.500"/></svg><span>Preço</span><small>Tenho uma verba enxuta. Exemplo: existe um teto que não posso passar.</small></label>
+        </div>
+        <p class="prio-msg" id="prioMsg" role="status"></p>
+      </fieldset>
       <fieldset data-id="prazo" data-cap="3" hidden>
         <legend tabindex="-1">Para quando você precisa?</legend>
         <div class="tiles c2">
@@ -583,6 +592,7 @@
           <label class="wide">Algo mais que eu precise saber?<textarea name="obs" rows="3"></textarea></label>
         </div>
       </fieldset>
+      <p class="brief-nota" id="bNota">Imagens ilustrativas, criadas com IA.</p>
       <div class="brief-nav">
         <button type="button" class="link" id="bBack">Voltar</button>
         <button type="button" class="btn btn-lg" id="bNext">Continuar</button>

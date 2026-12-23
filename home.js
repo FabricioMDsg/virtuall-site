@@ -68,6 +68,14 @@ const dur = document.getElementById('dur'), durOut = document.getElementById('du
 const DURACOES = ['Até 6 s', '10 s', '15 s', '30 s', '1 min', '2 min', '3 min +'];
 let telaAtual = telas[0], durVista = false;
 
+// Prazo, qualidade e preço: só dois cabem. O terceiro toque troca o mais antigo.
+let prioridades = [];
+const ACORDOS = {
+  'Preço': 'Rápido e bem-feito: o investimento sobe, porque seu projeto passa na frente na agenda.',
+  'Prazo': 'Bem-feito e dentro da verba: o prazo fica mais longo, para caber na agenda com calma.',
+  'Qualidade': 'Rápido e econômico: a peça fica mais simples, com menos 3D e menos detalhes de finalização.',
+};
+
 const lista = n => [...form.querySelectorAll(`[name="${n}"]:checked`)].map(i => i.value);
 const marcados = n => lista(n).join(', ');
 const texto = n => form.elements[n].value.trim();
@@ -82,6 +90,7 @@ function ativa(id) {
 }
 const roteiro = () => telas.filter(t => ativa(t.dataset.id));
 
+const cede = () => prioridades.length === 2 ? Object.keys(ACORDOS).find(k => !prioridades.includes(k)) : '';
 const valorDur = () => marcados('durAlt') || (durVista ? DURACOES[dur.value] : '');
 const respostas = () => [
   ['peca', 'Projeto', marcados('peca')],
@@ -90,6 +99,7 @@ const respostas = () => [
   ['painel', 'Formato do painel', marcados('painel')],
   ['mapping', 'Projeção', marcados('mapping')],
   ['duracao', 'Duração', valorDur()],
+  ['prioridade', 'Prioridades', prioridades.join(' e ') + (cede() ? ` (flexível em ${cede().toLowerCase()})` : '')],
   ['prazo', 'Prazo', marcados('prazo')],
   ['material', 'Já tem', marcados('material')],
   ['verba', 'Investimento', marcados('verba')],
@@ -108,6 +118,12 @@ function atualizar() {
   if (loopOpt.hidden) loopOpt.firstElementChild.checked = false;
   durOut.textContent = { 'Loop contínuo': 'Loop', 'Ainda não sei': 'A definir' }[marcados('durAlt')] || DURACOES[dur.value];
   dur.style.setProperty('--p', dur.value / dur.max * 100 + '%');
+  form.querySelectorAll('[name="prioridade"]').forEach(i => {
+    i.checked = prioridades.includes(i.value);
+    i.parentElement.classList.toggle('cede', i.value === cede());
+  });
+  document.getElementById('prioMsg').textContent = cede() ? ACORDOS[cede()]
+    : prioridades.length ? 'Agora escolha a segunda.' : 'Os três juntos não cabem no mesmo projeto. Quais dois pesam mais?';
   progresso();
 }
 function progresso() {
@@ -124,6 +140,7 @@ function ir(tela, focar = true) {
   telas.forEach(t => { t.hidden = t !== telaAtual; });
   if (telaAtual.dataset.id === 'duracao') durVista = true;
   const r = roteiro(), n = r.indexOf(telaAtual);
+  document.getElementById('bNota').hidden = !telaAtual.querySelector('.opts');
   bBack.hidden = n === 0;
   bNext.hidden = n === r.length - 1;
   bSend.hidden = !bNext.hidden;
@@ -149,6 +166,7 @@ dur.addEventListener('input', () => {
 form.addEventListener('change', ev => {
   const e = ev.target;
   if (e.name === 'durAlt' && e.checked) form.querySelectorAll('[name="durAlt"]').forEach(i => { i.checked = i === e; });
+  if (e.name === 'prioridade') prioridades = e.checked ? [...prioridades, e.value].slice(-2) : prioridades.filter(p => p !== e.value);
   if (e.name === 'estilo') {
     const cor = e.checked ? e : [...form.querySelectorAll('[name="estilo"]:checked')].at(-1);
     secao.style.setProperty('--c', cor ? cor.dataset.c : '');
