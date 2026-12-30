@@ -13,9 +13,11 @@ let pausado = !MOV;
 const filme = $('#filme');
 function abrirFilme(b) {
   Som.parar();
-  const f = document.createElement('iframe');
-  f.src = b.dataset.filme; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
-  filme.append(f); filme.setAttribute('aria-label', b.dataset.title); filme.showModal(); rodar();
+  const url = b.dataset.filme, proprio = /\.mp4(#|$)/.test(url); // arquivo do site; "#t=17" começa nesse segundo
+  const f = document.createElement(proprio ? 'video' : 'iframe');
+  if (proprio) { f.controls = f.autoplay = f.playsInline = true; f.setAttribute('aria-label', b.dataset.title); }
+  else { f.title = b.dataset.title; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; }
+  f.src = url; filme.append(f); filme.setAttribute('aria-label', b.dataset.title); filme.showModal(); rodar();
 }
 $$('[data-filme]').forEach(b => b.addEventListener('click', () => {
   if (b.id !== 'abreReel' || pausado) { abrirFilme(b); return; }
@@ -24,7 +26,7 @@ $$('[data-filme]').forEach(b => b.addEventListener('click', () => {
 }));
 $('#filmeX').addEventListener('click', () => filme.close());
 filme.addEventListener('click', ev => { if (ev.target === filme) filme.close(); });
-filme.addEventListener('close', () => { $('iframe', filme)?.remove(); if (barra.para === 1) moverBarra(0, 1.1); rodar(); });
+filme.addEventListener('close', () => { const f = $('iframe, video', filme); if (f) { f.pause?.(); f.removeAttribute('src'); f.load?.(); f.remove(); } if (barra.para === 1) moverBarra(0, 1.1); rodar(); });
 
 // ── Letras elásticas ────────────────────────────────────────
 // Desenha a letra ocupando exatamente a caixa pedida. A largura vem do próprio desenho da fonte.

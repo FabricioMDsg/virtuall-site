@@ -120,7 +120,7 @@ html:not(.mov) .mundos-abas { display: none; }
 .filme { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0B0B1A; }
 .filme[open] { display: grid; grid-template-rows: auto 1fr; place-items: center; }
 .filme .btn { justify-self: end; margin: 12px; min-height: 48px; background: #fff; color: #0B0B1A; }
-.filme iframe { width: min(100%, (100dvh - 72px) * 16 / 9); aspect-ratio: 16/9; border: 0; align-self: center; }
+.filme iframe, .filme video { width: min(100%, (100dvh - 72px) * 16 / 9); aspect-ratio: 16/9; border: 0; align-self: center; }
 
 .foot canvas { flex: 0 0 100%; width: 100%; height: clamp(110px, 24vw, 420px); margin-bottom: 18px; }
 .foot { padding: clamp(28px, 4vw, 56px) max(16px, 1.4vw) 28px; }
