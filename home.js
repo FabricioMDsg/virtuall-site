@@ -148,8 +148,11 @@ form.addEventListener('submit', ev => {
   ev.preventDefault();
   if (telaAtual.dataset.id !== 'contato') { andar(1); return; }
   const url = 'https://wa.me/5548991111727?text=' + encodeURIComponent(resumo('*'));
-  const a = document.createElement('a');
-  a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir de novo';
+  // Botão, e não link: o endereço leva o nome e as respostas da pessoa, e o Analytics lê endereços de links.
+  const a = document.createElement('button');
+  a.type = 'button'; a.className = 'link'; a.textContent = 'Abrir de novo';
+  a.addEventListener('click', () => window.open(url, '_blank', 'noopener'));
+  document.dispatchEvent(new Event('briefing-whatsapp'));
   document.getElementById('bDone').replaceChildren('O resumo está no WhatsApp. Falta só você apertar enviar por lá. ', a);
   window.open(url, '_blank', 'noopener');
 });
