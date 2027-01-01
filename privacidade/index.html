@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade | VirtuAll</title>
+<meta name="description" content="Como o site da VirtuAll conta visitas e o que acontece com os seus dados.">
+<link rel="canonical" href="https://virtuall-vfx.com/privacidade/">
+<meta name="theme-color" content="#14142B">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="/home.css?v=26">
+<link rel="stylesheet" href="/movimento.css?v=25">
+<link rel="stylesheet" href="/portfolio.css?v=25">
+</head>
+<body>
+<header class="nav">
+  <a class="nav-logo" href="/" aria-label="VirtuAll, início">VirtuAll</a>
+  <nav aria-label="Principal" id="menu">
+    <a href="/eventos-corporativos/">Eventos corporativos</a>
+    <a href="/motion-design/">Motion design</a>
+    <a href="/lancamentos-imobiliarios/">Lançamentos imobiliários</a>
+    <a href="/vfx/">VFX</a>
+    <a href="/#servicos">Serviços</a>
+    <a class="so-menu" href="/#projeto">Monte seu projeto</a>
+  </nav>
+  <a class="btn btn-nav" href="https://wa.me/5548991111727?text=Ol%C3%A1%2C%20VirtuAll!%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20um%20projeto."><span class="so-largo">Falar no&nbsp;</span>WhatsApp</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-controls="menu" aria-expanded="false">Menu</button>
+</header>
+<main class="texto">
+<h1>Privacidade</h1>
+<p>Este site é da VirtuAll, de Lajeado, RS. Aqui está o que ele registra quando você visita.</p>
+<h2>Contagem de visitas</h2>
+<p>Usamos o Google Analytics para saber quantas pessoas visitam o site, de que região e site elas vêm, quais páginas abrem e se clicam para falar conosco. Ele grava cookies no seu navegador, que duram até seis meses depois da última visita. Os recursos de anúncios ficam desligados, e usamos os dados só em estatísticas do site.</p>
+<p>O Google processa esses dados para nós e pode fazer isso fora do Brasil. Veja a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">política de privacidade do Google</a>.</p>
+<p><span id="medicaoEstado" role="status"></span> <button type="button" class="btn" id="medicaoTroca" hidden>Não contar minhas visitas</button></p>
+<h2>Briefing e contato</h2>
+<p>As respostas do briefing não ficam gravadas no site nem vão para o Google Analytics. Elas viram uma mensagem no seu WhatsApp ou e-mail, e só chegam até nós se você enviar. Usamos o que você mandar para responder e preparar a proposta.</p>
+<h2>Seus direitos</h2>
+<p>Você pode perguntar quais dados seus temos, corrigir ou pedir que sejam apagados pelo e-mail <a href="mailto:contato@virtuall-vfx.com">contato@virtuall-vfx.com</a>.</p>
+</main>
+<footer class="foot">
+  <span>VirtuAll, motion design e direção criativa. Lajeado, Vale do Taquari, RS</span>
+  <a href="/">Início</a>
+  <a href="https://mercado.vetezando.com.br/" target="_blank" rel="noopener">Vetezando, vídeos para supermercados</a>
+  <a href="/privacidade/">Privacidade</a>
+  <a href="mailto:contato@virtuall-vfx.com">contato@virtuall-vfx.com</a>
+  <a href="https://wa.me/5548991111727">(48) 99111-1727</a>
+</footer>
+<script>
+(() => {
+const menu = document.getElementById('menu'), b = document.getElementById('menuBtn');
+const abrir = sim => { menu.classList.toggle('aberto', sim); b.setAttribute('aria-expanded', sim); b.textContent = sim ? 'Fechar' : 'Menu'; };
+b.addEventListener('click', () => abrir(!menu.classList.contains('aberto')));
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') abrir(false); });
+})();
+</script>
+<script src="/medicao.js?v=26" defer></script>
+</body>
+</html>
