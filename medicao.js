@@ -1,8 +1,8 @@
 // Medição de visitas e de contatos (Google Analytics 4).
 // Só conta no site publicado. Não envia nome, mensagem nem respostas do briefing: só qual botão foi usado.
 (() => {
-const ID = 'G-XXXXXXXXXX';
-if (!/^(www\.)?virtuall-vfx\.com$/.test(location.hostname) || ID.includes('XXXX')) return;
+const ID = 'G-3DFZYL6T4C';
+if (!/^(www\.)?virtuall-vfx\.com$/.test(location.hostname)) return;
 
 // Quem não quer ser contado fica de fora, e a escolha vale para as próximas visitas.
 const ler = () => { try { return localStorage.getItem('medicao'); } catch { return null; } };
